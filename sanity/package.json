@@ -1,0 +1,76 @@
+{
+  "name": "sanity-plugin-caldrin-content-check",
+  "version": "1.0.0",
+  "description": "SEO and AI-answer readiness checks for each document, in a Sanity Studio panel. Runs in the browser.",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "seo",
+    "content",
+    "ai-search",
+    "readability"
+  ],
+  "homepage": "https://caldrin.co/search",
+  "bugs": {
+    "url": "https://github.com/ankurmans/caldrin-cms-plugins/issues",
+    "email": "support@caldrin.co"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankurmans/caldrin-cms-plugins.git",
+    "directory": "sanity"
+  },
+  "license": "MIT",
+  "author": "Caldrin <support@caldrin.co>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "pkg-utils build --strict --check --clean",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "sanity": "^7",
+    "styled-components": "^6"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "^4.4.16"
+  },
+  "devDependencies": {
+    "@sanity/pkg-utils": "^14.3.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  },
+  "module": "./dist/index.js"
+}

@@ -1,0 +1,77 @@
+{
+  "name": "strapi-plugin-caldrin-content-check",
+  "version": "1.0.0",
+  "description": "SEO and AI-answer readiness checks for each entry, in a Content Manager side panel. Runs in the browser.",
+  "keywords": [
+    "strapi",
+    "strapi-plugin",
+    "strapi5",
+    "seo",
+    "content",
+    "ai-search"
+  ],
+  "homepage": "https://caldrin.co/search",
+  "bugs": {
+    "url": "https://github.com/ankurmans/caldrin-cms-plugins/issues",
+    "email": "support@caldrin.co"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankurmans/caldrin-cms-plugins.git",
+    "directory": "strapi"
+  },
+  "license": "MIT",
+  "author": "Caldrin <support@caldrin.co>",
+  "type": "commonjs",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "types": "./dist/admin/src/index.d.ts",
+      "source": "./admin/src/index.ts",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "strapi-plugin build",
+    "verify": "strapi-plugin verify",
+    "typecheck": "tsc -p admin/tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@strapi/strapi": "^5.0.0",
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@strapi/strapi": "^5.67.0",
+    "@strapi/sdk-plugin": "^6.1.1",
+    "prettier": "^3.10.3",
+    "@strapi/design-system": "^2.7.0",
+    "@strapi/icons": "^2.7.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "styled-components": "^6.7.0",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@strapi/typescript-utils": "^5.67.0",
+    "typescript": "^5.9.3"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "caldrin-content-check",
+    "displayName": "Caldrin Content Check",
+    "description": "SEO and AI-answer readiness checks in the Content Manager."
+  }
+}
